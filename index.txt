@@ -1,0 +1,101 @@
+
+Experiment 10: Execution of CRUD operations from front end using RDBMS Database connectivity
+PRADNYA BHANGALE
+•
+Oct 9
+25 points
+
+server.js.txt
+Text
+
+Exp 10 Document.docx
+Microsoft Word
+
+index.txt
+Text
+2 class comments
+
+PRADNYA BHANGALEOct 13
+Carry your laptop to show implementation of exp10 (pair of 2 same as exp1)
+
+PRADNYA BHANGALEOct 17
+Upload zip file with screenshot of index page in browser(all members to upload)\
+
+Add class comment…
+
+Your work
+Assigned
+Private comments
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CRUD Example</title>
+</head>
+<body>
+  <h2>Users</h2>
+  <div id="users"></div>
+
+  <h3>Add User</h3>
+  <input id="name" placeholder="Name" />
+  <input id="email" placeholder="Email" />
+  <button onclick="addUser()">Add</button>
+
+  <script>
+    const api = 'http://localhost:3000/users';
+
+    // Fetch and display users
+    function fetchUsers() {
+      fetch(api)
+        .then(res => res.json())
+        .then(users => {
+          const usersDiv = document.getElementById('users');
+          usersDiv.innerHTML = '';
+          users.forEach(user => {
+            usersDiv.innerHTML += `
+              <div>
+                ${user.name} (${user.email})
+                <button onclick="deleteUser(${user.id})">Delete</button>
+                <button onclick="updateUser(${user.id})">Update</button>
+              </div>`;
+          });
+        });
+    }
+
+    // Add user
+    function addUser() {
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      fetch(api, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email })
+      }).then(() => {
+        fetchUsers();
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+      });
+    }
+
+    // Delete user
+    function deleteUser(id) {
+      fetch(`${api}/${id}`, { method: 'DELETE' })
+        .then(() => fetchUsers());
+    }
+
+    // Update user (simplified prompt example)
+    function updateUser(id) {
+      const name = prompt('Enter new name:');
+      const email = prompt('Enter new email:');
+      if (name && email) {
+        fetch(`${api}/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email })
+        }).then(() => fetchUsers());
+      }
+    }
+
+    fetchUsers();
+  </script>
+</body>
+</html>
